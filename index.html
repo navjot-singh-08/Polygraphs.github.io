@@ -1,300 +1,683 @@
 <!DOCTYPE html>
-
 <html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Documentary | Visual Collections</title>
 
-<title>Visual Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
-<style> *{ margin:0; padding:0; box-sizing:border-box; } body{ background:#0d1117; color:#e6edf3; font-family:'Inter',sans-serif; line-height:1.7; } /* HEADER */ header{ text-align:center; padding:80px 20px 55px; border-bottom:1px solid #222; } header h1{ font-family:'Cormorant Garamond',serif; font-size:4rem; letter-spacing:2px; } header p{ color:#9da7b3; max-width:700px; margin:15px auto; } /* NAVIGATION */ nav{ display:flex; justify-content:center; gap:30px; padding:18px; border-bottom:1px solid #222; flex-wrap:wrap; } nav a{ text-decoration:none; color:#9da7b3; font-size:0.9rem; transition:0.3s; } nav a:hover{ color:#58a6ff; } /* MAIN CONTAINER */ .container{ max-width:1200px; margin:auto; padding:45px 20px; } /* SECTION HEADINGS */ .section-title{ font-family:'Cormorant Garamond',serif; font-size:2.3rem; margin-bottom:25px; border-bottom:1px solid #30363d; padding-bottom:10px; } /* SEARCH */ .search-box{ margin-bottom:45px; } .search-box input{ width:100%; padding:15px 18px; background:#161b22; border:1px solid #30363d; border-radius:10px; color:#e6edf3; font-family:'Inter',sans-serif; font-size:1rem; outline:none; transition:0.3s; } .search-box input:focus{ border-color:#58a6ff; } .search-box input::placeholder{ color:#8b949e; } /* CATEGORY GRID */ .category-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; } /* CATEGORY CARD */ .category-card{ background:#161b22; border:1px solid #30363d; border-radius:18px; overflow:hidden; transition:0.3s; } .category-card:hover{ transform:translateY(-6px); border-color:#58a6ff; } /* CATEGORY IMAGE */ .category-card img{ width:100%; height:190px; object-fit:cover; display:block; transition:0.4s; } .category-card:hover img{ transform:scale(1.04); } /* IMAGE WRAPPER */ .image-wrapper{ overflow:hidden; } /* CARD CONTENT */ .card-content{ padding:22px; } .tag{ display:inline-block; padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:600; margin-bottom:12px; } .blue{background:#1f6feb;} .green{background:#10b981;} .purple{background:#7c3aed;} .orange{background:#f59e0b;} .red{background:#ef4444;} .cyan{background:#0891b2;} .pink{background:#db2777;} .grey{background:#374151;} .yellow{background:#ca8a04;} .category-card h2{ font-size:1.4rem; margin-bottom:8px; } .category-card p{ color:#c9d1d9; font-size:0.9rem; margin-bottom:20px; } /* BUTTON */ .read-btn{ display:inline-block; text-decoration:none; color:#111; background:#facc15; padding:9px 17px; border-radius:8px; font-weight:600; font-size:0.85rem; transition:0.3s; } .read-btn:hover{ background:#eab308; } /* RECENTLY ADDED */ .recent-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; } .recent-card{ background:#161b22; border:1px solid #30363d; border-radius:14px; overflow:hidden; transition:0.3s; } .recent-card:hover{ transform:translateY(-5px); border-color:#58a6ff; } .recent-card img{ width:100%; height:170px; object-fit:cover; display:block; } .recent-content{ padding:15px; } .recent-content h3{ font-size:1rem; margin-bottom:5px; } .recent-content p{ color:#9da7b3; font-size:0.8rem; } /* EMPTY SEARCH */ .no-results{ display:none; color:#9da7b3; text-align:center; padding:30px; } /* FOOTER */ footer{ text-align:center; padding:50px 20px; color:#8b949e; border-top:1px solid #222; margin-top:60px; } /* MOBILE */ @media(max-width:600px){ header h1{ font-size:3rem; } header{ padding:60px 20px 40px; } .container{ padding:35px 18px; } .section-title{ font-size:2rem; } } </style>
+<style>
+:root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --blue: #58a6ff;
+    --yellow: #facc15;
+}
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 66px);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 10px auto 0;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 17px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 22px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 14px 17px;
+    margin-bottom: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--blue);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 23px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.card-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    background: #21262d;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 40px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    gap: 10px;
+}
+
+.count {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.button {
+    display: inline-block;
+    background: var(--yellow);
+    color: #111;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.button:hover {
+    background: #eab308;
+}
+
+.recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.recent-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.recent-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.recent-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+    background: #21262d;
+}
+
+.recent-info {
+    padding: 14px;
+}
+
+.recent-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+.recent-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+.about {
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    padding-top: 35px;
+}
+
+.about p {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 13px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding-top: 45px;
+    }
+
+    nav {
+        gap: 17px;
+    }
+
+    .container {
+        padding: 35px 17px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
-<header>
-
-<h1>Visual Archive</h1>
-
-<p> A curated visual collection of equipment, objects, technology, sports, machinery and things worth documenting. </p>
-
+<header id="home">
+    <h1>Image Documentary</h1>
+    <p>
+        A visual archive of equipment, objects, technology,
+        sports, machinery, nature and things worth documenting.
+    </p>
 </header>
 
-<!-- NAVIGATION -->
-
 <nav>
-
-<a href="index.html">Home</a>
-<a href="#collections">Collections</a>
-<a href="#recent">Recently Added</a>
-<a href="#footer">About</a>
-
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#recent">Recently Added</a>
+    <a href="#about">About</a>
 </nav>
 
-<main class="container">
-
-<!-- SEARCH -->
-
-<div class="search-box">
-
-<input
-type="text"
-id="searchInput"
-placeholder="Search collections..."
-onkeyup="searchCollections()"
-
-</div>
-
-<!-- COLLECTIONS -->
-
-<section id="collections">
-
-<h2 class="section-title">Collections</h2>
-
-<div class="category-grid" id="categoryGrid">
-
-<!-- CRICKET -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800" alt="Cricket"> </div>
-
-<div class="card-content">
-
-<span class="tag blue">SPORTS</span>
-
-<h2>Cricket</h2>
-
-<p> Bats, balls, protective equipment, stumps and everything related to cricket. </p>
-
-<a href="collections/cricket.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- FITNESS -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800" alt="Fitness"> </div>
-
-<div class="card-content">
-
-<span class="tag green">FITNESS</span>
-
-<h2>Fitness & Gym</h2>
-
-<p> Dumbbells, barbells, weight plates, gym machines and training equipment. </p>
-
-<a href="collections/fitness.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- TECHNOLOGY -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Technology"> </div>
-
-<div class="card-content">
-
-<span class="tag purple">TECHNOLOGY</span>
-
-<h2>Technology</h2>
-
-<p> Electronic devices, computers, gadgets and technological inventions. </p>
-
-<a href="collections/technology.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- VEHICLES -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800" alt="Vehicles"> </div>
-
-<div class="card-content">
-
-<span class="tag orange">TRANSPORT</span>
-
-<h2>Vehicles</h2>
-
-<p> Cars, motorcycles, aircraft, trucks and other forms of transportation. </p>
-
-<a href="collections/vehicles.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- OTHER SPORTS -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800" alt="Sports"> </div>
-
-<div class="card-content">
-
-<span class="tag red">SPORTS</span>
-
-<h2>Other Sports</h2>
-
-<p> Football, basketball, tennis and equipment from different sporting disciplines. </p>
-
-<a href="collections/sports.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- ARCHITECTURE -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800" alt="Architecture"> </div>
-
-<div class="card-content">
-
-<span class="tag cyan">DESIGN</span>
-
-<h2>Architecture</h2>
-
-<p> Buildings, stadiums, structures, interiors and architectural designs. </p>
-
-<a href="collections/architecture.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- ANIMALS -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800" alt="Animals"> </div>
-
-<div class="card-content">
-
-<span class="tag green">NATURE</span>
-
-<h2>Animals</h2>
-
-<p> Wildlife, domestic animals, birds and fascinating creatures. </p>
-
-<a href="collections/animals.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- MACHINERY -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800" alt="Machinery"> </div>
-
-<div class="card-content">
-
-<span class="tag yellow">ENGINEERING</span>
-
-<h2>Machinery</h2>
-
-<p> Industrial equipment, tools, mechanical systems and engineering objects. </p>
-
-<a href="collections/machinery.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- VINTAGE -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" alt="Vintage objects"> </div>
-
-<div class="card-content">
-
-<span class="tag pink">VINTAGE</span>
-
-<h2>Vintage Objects</h2>
-
-<p> Retro technology, historical objects and interesting collectibles. </p>
-
-<a href="collections/vintage.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-<!-- MISCELLANEOUS -->
-
-<div class="category-card">
-
-<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800" alt="Miscellaneous"> </div>
-
-<div class="card-content">
-
-<span class="tag grey">GENERAL</span>
-
-<h2>Miscellaneous</h2>
-
-<p> An assortment of objects and photographs that don't fit elsewhere. </p>
-
-<a href="collections/miscellaneous.html" class="read-btn">Explore Collection →</a>
-
-</div> </div>
-
-</div>
-
-<p class="no-results" id="noResults"> No matching collections found. </p>
+<main>
+
+<section class="container" id="collections">
+
+    <div class="section-heading">
+        <h2>Collections</h2>
+        <p>Explore photographs organised into different categories.</p>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search collections..."
+    >
+
+    <div class="grid" id="categoryGrid">
+
+        <a class="card category-card" data-category="cricket"
+           href="collection.html?category=cricket">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=700"
+                 alt="Cricket">
+            <div class="card-content">
+                <span class="tag">Sports</span>
+                <h3>Cricket</h3>
+                <p>Bats, balls, protective equipment, stumps and everything related to cricket.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-cricket">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="fitness"
+           href="collection.html?category=fitness">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700"
+                 alt="Fitness">
+            <div class="card-content">
+                <span class="tag">Fitness</span>
+                <h3>Fitness & Gym</h3>
+                <p>Dumbbells, barbells, weight plates, gym machines and training equipment.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-fitness">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="technology"
+           href="collection.html?category=technology">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"
+                 alt="Technology">
+            <div class="card-content">
+                <span class="tag">Technology</span>
+                <h3>Technology</h3>
+                <p>Electronic devices, computers, gadgets and technological inventions.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-technology">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="vehicles"
+           href="collection.html?category=vehicles">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700"
+                 alt="Vehicles">
+            <div class="card-content">
+                <span class="tag">Transport</span>
+                <h3>Vehicles</h3>
+                <p>Cars, motorcycles, aircraft, trucks and other forms of transportation.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-vehicles">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="sports"
+           href="collection.html?category=sports">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=700"
+                 alt="Other sports">
+            <div class="card-content">
+                <span class="tag">Sports</span>
+                <h3>Other Sports</h3>
+                <p>Football, basketball, tennis and equipment from different sporting disciplines.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-sports">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="architecture"
+           href="collection.html?category=architecture">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=700"
+                 alt="Architecture">
+            <div class="card-content">
+                <span class="tag">Design</span>
+                <h3>Architecture</h3>
+                <p>Buildings, stadiums, structures, interiors and architectural designs.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-architecture">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="animals"
+           href="collection.html?category=animals">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=700"
+                 alt="Animals">
+            <div class="card-content">
+                <span class="tag">Nature</span>
+                <h3>Animals</h3>
+                <p>Wildlife, domestic animals, birds and fascinating creatures.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-animals">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="machinery"
+           href="collection.html?category=machinery">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700"
+                 alt="Machinery">
+            <div class="card-content">
+                <span class="tag">Engineering</span>
+                <h3>Machinery</h3>
+                <p>Industrial equipment, tools, mechanical systems and engineering objects.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-machinery">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="vintage"
+           href="collection.html?category=vintage">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700"
+                 alt="Vintage objects">
+            <div class="card-content">
+                <span class="tag">Vintage</span>
+                <h3>Vintage Objects</h3>
+                <p>Retro technology, historical objects and interesting collectibles.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-vintage">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+        <a class="card category-card" data-category="miscellaneous"
+           href="collection.html?category=miscellaneous">
+            <img class="card-image"
+                 src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700"
+                 alt="Miscellaneous">
+            <div class="card-content">
+                <span class="tag">General</span>
+                <h3>Miscellaneous</h3>
+                <p>An assortment of objects and photographs that don't fit elsewhere.</p>
+                <div class="card-bottom">
+                    <span class="count" id="count-miscellaneous">Loading...</span>
+                    <span class="button">Explore →</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+
+    <p id="noResults" class="empty-message" hidden>
+        No matching collections found.
+    </p>
 
 </section>
 
-<!-- RECENTLY ADDED -->
 
-<section id="recent" style="margin-top:70px;">
+<section class="container" id="recent">
 
-<h2 class="section-title">Recently Added</h2>
+    <div class="section-heading">
+        <h2>Recently Added</h2>
+        <p>The latest photographs added to the archive.</p>
+    </div>
 
-<div class="recent-grid">
+    <div class="recent-grid" id="recentGrid">
+        <p class="empty-message">Loading photographs...</p>
+    </div>
 
-<div class="recent-card">
+</section>
 
-<img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800" alt="Cricket equipment">
 
-<div class="recent-content">
+<section class="container" id="about">
 
-<h3>Cricket Equipment</h3> <p>Cricket · Collection</p>
+    <div class="about">
+        <div class="section-heading">
+            <h2>About Image Documentary</h2>
+        </div>
 
-</div> </div>
+        <p>
+            Image Documentary is an independent visual archive
+            dedicated to collecting and organising photographs
+            of objects, equipment, technology, sports, vehicles,
+            architecture, nature and much more.
+            <br><br>
+            Its purpose is simple: document interesting things
+            through photographs and make them easy to explore.
+        </p>
+    </div>
 
-<div class="recent-card">
-
-<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800" alt="Gym equipment">
-
-<div class="recent-content">
-
-<h3>Gym Equipment</h3> <p>Fitness · Collection</p>
-
-</div> </div>
-
-<div class="recent-card">
-
-<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Technology">
-
-<div class="recent-content">
-
-<h3>Electronic Devices</h3> <p>Technology · Collection</p>
-
-</div> </div>
-
-</div> </section>
+</section>
 
 </main>
 
-<!-- FOOTER -->
 
-<footer id="footer">
-
-<p>© 2026 Visual Archive • An Independent Visual Collection</p>
-
+<footer>
+    © 2026 Image Documentary • An Independent Visual Collection
 </footer>
 
-<!-- SEARCH SCRIPT -->
 
-<script> function searchCollections(){ let input = document.getElementById("searchInput").value.toLowerCase(); let cards = document.querySelectorAll(".category-card"); let visible = 0; cards.forEach(card => { let text = card.innerText.toLowerCase(); if(text.includes(input)){ card.style.display = ""; visible++; } else{ card.style.display = "none"; } }); document.getElementById("noResults").style.display = visible === 0 ? "block" : "none"; } </script>
+<script>
 
-</body> </html>
+// CATEGORY SEARCH
+
+const searchInput = document.getElementById("searchInput");
+const categoryCards = document.querySelectorAll(".category-card");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+    let visible = 0;
+
+    categoryCards.forEach(card => {
+
+        const matches = card.textContent.toLowerCase().includes(query);
+
+        card.style.display = matches ? "" : "none";
+
+        if (matches) visible++;
+
+    });
+
+    noResults.hidden = visible !== 0;
+
+});
+
+
+// LOAD AUTOMATIC IMAGE CATALOGUE
+
+async function loadCatalogue() {
+
+    const recentGrid = document.getElementById("recentGrid");
+
+    try {
+
+        const response = await fetch("data/images.json");
+
+        if (!response.ok) {
+            throw new Error("Catalogue could not be loaded");
+        }
+
+        const images = await response.json();
+
+        // CATEGORY IMAGE COUNTS
+
+        const categories = [
+            "cricket",
+            "fitness",
+            "technology",
+            "vehicles",
+            "sports",
+            "architecture",
+            "animals",
+            "machinery",
+            "vintage",
+            "miscellaneous"
+        ];
+
+        categories.forEach(category => {
+
+            const count = images.filter(
+                item => item.category === category
+            ).length;
+
+            const element = document.getElementById("count-" + category);
+
+            if (element) {
+                element.textContent =
+                    count + (count === 1 ? " photograph" : " photographs");
+            }
+
+        });
+
+
+        // RECENTLY ADDED PHOTOGRAPHS
+
+        const recentImages = [...images]
+            .sort((a, b) =>
+                (b.dateAdded || "").localeCompare(a.dateAdded || "")
+            )
+            .slice(0, 8);
+
+        recentGrid.innerHTML = "";
+
+        if (recentImages.length === 0) {
+
+            recentGrid.innerHTML =
+                '<p class="empty-message">No photographs added yet.</p>';
+
+            return;
+
+        }
+
+
+        recentImages.forEach(item => {
+
+            const card = document.createElement("a");
+
+            card.className = "recent-card";
+
+            card.href =
+                "collection.html?category=" +
+                encodeURIComponent(item.category);
+
+            const img = document.createElement("img");
+
+            img.src = item.image;
+            img.alt = item.name || "Archive photograph";
+            img.loading = "lazy";
+
+            const info = document.createElement("div");
+
+            info.className = "recent-info";
+
+            const title = document.createElement("h3");
+
+            title.textContent = item.name || "Untitled";
+
+            const category = document.createElement("p");
+
+            category.textContent =
+                (item.categoryName || item.category) +
+                " · " +
+                (item.dateAdded || "");
+
+            info.appendChild(title);
+            info.appendChild(category);
+
+            card.appendChild(img);
+            card.appendChild(info);
+
+            recentGrid.appendChild(card);
+
+        });
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        recentGrid.innerHTML =
+            '<p class="empty-message">Unable to load photographs. Please try again later.</p>';
+
+    }
+
+}
+
+loadCatalogue();
+
+</script>
+
+</body>
+</html>
