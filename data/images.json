@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "name": "Sg Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/SG bat.jpg",
+        "dateAdded": "2026-12-14"
+    },
+    {
+        "name": "Kookaboora Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/Kookaboora bat.png",
+        "dateAdded": "2026-12-14"
+    }
+]
