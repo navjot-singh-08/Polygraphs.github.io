@@ -1,12 +1,300 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>The One-Page Interdisciplinary Review</title>  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">  <style> *{     margin:0;     padding:0;     box-sizing:border-box; }  body{     background:#0d1117;     color:#e6edf3;     font-family:'Inter',sans-serif;     line-height:1.7; }  header{     text-align:center;     padding:80px 20px;     border-bottom:1px solid #222; }  header h1{     font-family:'Cormorant Garamond',serif;     font-size:4rem;     letter-spacing:2px; }  header p{     color:#9da7b3;     max-width:700px;     margin:20px auto; }  .container{     max-width:1200px;     margin:auto;     padding:50px 20px; }  .article-grid{     display:grid;     grid-template-columns:repeat(auto-fit,minmax(320px,1fr));     gap:30px; }  .article{     background:#161b22;     border:1px solid #30363d;     border-radius:18px;     padding:25px;     transition:0.3s; }  .article:hover{     transform:translateY(-6px);     border-color:#58a6ff; }  .tag{     display:inline-block;     padding:6px 12px;     border-radius:20px;     font-size:0.8rem;     font-weight:600;     margin-bottom:15px; }  .physics{     background:#1f6feb; }  .mathematics{     background:#7c3aed; }  .philosophy{     background:#f59e0b; }  .biology{     background:#10b981; }  .history{     background:#ef4444; }  .article h2{     margin-bottom:10px;     font-size:1.4rem; }  .article p{     color:#c9d1d9;     margin-bottom:20px; }  .read-btn{  text-decoration:none;    color:#111;
-background:#facc15; /* Yellow */
-padding:10px 18px;
-border-radius:8px;
-font-weight:600;
-transition:0.3s;
+<!DOCTYPE html>
 
-}
+<html lang="en">
 
-.read-btn:hover{
-background:#eab308; /* Darker yellow on hover */
- } footer{     text-align:center;     padding:50px;     color:#8b949e;     border-top:1px solid #222;     margin-top:60px; } </style> </head>  <body>  <header> <h1>Polygraphs</h1>  <p> A journal dedicated to publications across science, mathematics, philosophy, psychology, technology and other fields. </p> </header>  <div class="container">  <div class="article-grid">  <div class="article"> <span class="tag history">PHYSICS</span> <h2>Karma and panch tatvas</h2> <p> A note examining role of panch tatvas in karma.</p> <a href="karma.html" class="read-btn">Read Article</a> </div>  </div>  </div> <footer> © 2026 Polygraphs • Independent Publications </footer>  </body> </html>
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Visual Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style> *{ margin:0; padding:0; box-sizing:border-box; } body{ background:#0d1117; color:#e6edf3; font-family:'Inter',sans-serif; line-height:1.7; } /* HEADER */ header{ text-align:center; padding:80px 20px 55px; border-bottom:1px solid #222; } header h1{ font-family:'Cormorant Garamond',serif; font-size:4rem; letter-spacing:2px; } header p{ color:#9da7b3; max-width:700px; margin:15px auto; } /* NAVIGATION */ nav{ display:flex; justify-content:center; gap:30px; padding:18px; border-bottom:1px solid #222; flex-wrap:wrap; } nav a{ text-decoration:none; color:#9da7b3; font-size:0.9rem; transition:0.3s; } nav a:hover{ color:#58a6ff; } /* MAIN CONTAINER */ .container{ max-width:1200px; margin:auto; padding:45px 20px; } /* SECTION HEADINGS */ .section-title{ font-family:'Cormorant Garamond',serif; font-size:2.3rem; margin-bottom:25px; border-bottom:1px solid #30363d; padding-bottom:10px; } /* SEARCH */ .search-box{ margin-bottom:45px; } .search-box input{ width:100%; padding:15px 18px; background:#161b22; border:1px solid #30363d; border-radius:10px; color:#e6edf3; font-family:'Inter',sans-serif; font-size:1rem; outline:none; transition:0.3s; } .search-box input:focus{ border-color:#58a6ff; } .search-box input::placeholder{ color:#8b949e; } /* CATEGORY GRID */ .category-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; } /* CATEGORY CARD */ .category-card{ background:#161b22; border:1px solid #30363d; border-radius:18px; overflow:hidden; transition:0.3s; } .category-card:hover{ transform:translateY(-6px); border-color:#58a6ff; } /* CATEGORY IMAGE */ .category-card img{ width:100%; height:190px; object-fit:cover; display:block; transition:0.4s; } .category-card:hover img{ transform:scale(1.04); } /* IMAGE WRAPPER */ .image-wrapper{ overflow:hidden; } /* CARD CONTENT */ .card-content{ padding:22px; } .tag{ display:inline-block; padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:600; margin-bottom:12px; } .blue{background:#1f6feb;} .green{background:#10b981;} .purple{background:#7c3aed;} .orange{background:#f59e0b;} .red{background:#ef4444;} .cyan{background:#0891b2;} .pink{background:#db2777;} .grey{background:#374151;} .yellow{background:#ca8a04;} .category-card h2{ font-size:1.4rem; margin-bottom:8px; } .category-card p{ color:#c9d1d9; font-size:0.9rem; margin-bottom:20px; } /* BUTTON */ .read-btn{ display:inline-block; text-decoration:none; color:#111; background:#facc15; padding:9px 17px; border-radius:8px; font-weight:600; font-size:0.85rem; transition:0.3s; } .read-btn:hover{ background:#eab308; } /* RECENTLY ADDED */ .recent-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; } .recent-card{ background:#161b22; border:1px solid #30363d; border-radius:14px; overflow:hidden; transition:0.3s; } .recent-card:hover{ transform:translateY(-5px); border-color:#58a6ff; } .recent-card img{ width:100%; height:170px; object-fit:cover; display:block; } .recent-content{ padding:15px; } .recent-content h3{ font-size:1rem; margin-bottom:5px; } .recent-content p{ color:#9da7b3; font-size:0.8rem; } /* EMPTY SEARCH */ .no-results{ display:none; color:#9da7b3; text-align:center; padding:30px; } /* FOOTER */ footer{ text-align:center; padding:50px 20px; color:#8b949e; border-top:1px solid #222; margin-top:60px; } /* MOBILE */ @media(max-width:600px){ header h1{ font-size:3rem; } header{ padding:60px 20px 40px; } .container{ padding:35px 18px; } .section-title{ font-size:2rem; } } </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<h1>Visual Archive</h1>
+
+<p> A curated visual collection of equipment, objects, technology, sports, machinery and things worth documenting. </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="#collections">Collections</a>
+<a href="#recent">Recently Added</a>
+<a href="#footer">About</a>
+
+</nav>
+
+<main class="container">
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search collections..."
+onkeyup="searchCollections()"
+
+</div>
+
+<!-- COLLECTIONS -->
+
+<section id="collections">
+
+<h2 class="section-title">Collections</h2>
+
+<div class="category-grid" id="categoryGrid">
+
+<!-- CRICKET -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800" alt="Cricket"> </div>
+
+<div class="card-content">
+
+<span class="tag blue">SPORTS</span>
+
+<h2>Cricket</h2>
+
+<p> Bats, balls, protective equipment, stumps and everything related to cricket. </p>
+
+<a href="collections/cricket.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- FITNESS -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800" alt="Fitness"> </div>
+
+<div class="card-content">
+
+<span class="tag green">FITNESS</span>
+
+<h2>Fitness & Gym</h2>
+
+<p> Dumbbells, barbells, weight plates, gym machines and training equipment. </p>
+
+<a href="collections/fitness.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- TECHNOLOGY -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Technology"> </div>
+
+<div class="card-content">
+
+<span class="tag purple">TECHNOLOGY</span>
+
+<h2>Technology</h2>
+
+<p> Electronic devices, computers, gadgets and technological inventions. </p>
+
+<a href="collections/technology.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- VEHICLES -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800" alt="Vehicles"> </div>
+
+<div class="card-content">
+
+<span class="tag orange">TRANSPORT</span>
+
+<h2>Vehicles</h2>
+
+<p> Cars, motorcycles, aircraft, trucks and other forms of transportation. </p>
+
+<a href="collections/vehicles.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- OTHER SPORTS -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800" alt="Sports"> </div>
+
+<div class="card-content">
+
+<span class="tag red">SPORTS</span>
+
+<h2>Other Sports</h2>
+
+<p> Football, basketball, tennis and equipment from different sporting disciplines. </p>
+
+<a href="collections/sports.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- ARCHITECTURE -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800" alt="Architecture"> </div>
+
+<div class="card-content">
+
+<span class="tag cyan">DESIGN</span>
+
+<h2>Architecture</h2>
+
+<p> Buildings, stadiums, structures, interiors and architectural designs. </p>
+
+<a href="collections/architecture.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- ANIMALS -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800" alt="Animals"> </div>
+
+<div class="card-content">
+
+<span class="tag green">NATURE</span>
+
+<h2>Animals</h2>
+
+<p> Wildlife, domestic animals, birds and fascinating creatures. </p>
+
+<a href="collections/animals.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- MACHINERY -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800" alt="Machinery"> </div>
+
+<div class="card-content">
+
+<span class="tag yellow">ENGINEERING</span>
+
+<h2>Machinery</h2>
+
+<p> Industrial equipment, tools, mechanical systems and engineering objects. </p>
+
+<a href="collections/machinery.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- VINTAGE -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" alt="Vintage objects"> </div>
+
+<div class="card-content">
+
+<span class="tag pink">VINTAGE</span>
+
+<h2>Vintage Objects</h2>
+
+<p> Retro technology, historical objects and interesting collectibles. </p>
+
+<a href="collections/vintage.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+<!-- MISCELLANEOUS -->
+
+<div class="category-card">
+
+<div class="image-wrapper"> <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800" alt="Miscellaneous"> </div>
+
+<div class="card-content">
+
+<span class="tag grey">GENERAL</span>
+
+<h2>Miscellaneous</h2>
+
+<p> An assortment of objects and photographs that don't fit elsewhere. </p>
+
+<a href="collections/miscellaneous.html" class="read-btn">Explore Collection →</a>
+
+</div> </div>
+
+</div>
+
+<p class="no-results" id="noResults"> No matching collections found. </p>
+
+</section>
+
+<!-- RECENTLY ADDED -->
+
+<section id="recent" style="margin-top:70px;">
+
+<h2 class="section-title">Recently Added</h2>
+
+<div class="recent-grid">
+
+<div class="recent-card">
+
+<img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800" alt="Cricket equipment">
+
+<div class="recent-content">
+
+<h3>Cricket Equipment</h3> <p>Cricket · Collection</p>
+
+</div> </div>
+
+<div class="recent-card">
+
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800" alt="Gym equipment">
+
+<div class="recent-content">
+
+<h3>Gym Equipment</h3> <p>Fitness · Collection</p>
+
+</div> </div>
+
+<div class="recent-card">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Technology">
+
+<div class="recent-content">
+
+<h3>Electronic Devices</h3> <p>Technology · Collection</p>
+
+</div> </div>
+
+</div> </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+<p>© 2026 Visual Archive • An Independent Visual Collection</p>
+
+</footer>
+
+<!-- SEARCH SCRIPT -->
+
+<script> function searchCollections(){ let input = document.getElementById("searchInput").value.toLowerCase(); let cards = document.querySelectorAll(".category-card"); let visible = 0; cards.forEach(card => { let text = card.innerText.toLowerCase(); if(text.includes(input)){ card.style.display = ""; visible++; } else{ card.style.display = "none"; } }); document.getElementById("noResults").style.display = visible === 0 ? "block" : "none"; } </script>
+
+</body> </html>
