@@ -6,13 +6,5 @@
         "description": "",
         "image": "images/cricket/SG bat.jpg",
         "dateAdded": "2026-12-14"
-    },
-    {
-        "name": "Sg Bat",
-        "category": "cricket",
-        "categoryName": "Cricket",
-        "description": "",
-        "image": "images/cricket/sg bat.jpg",
-        "dateAdded": "2026-12-14"
     }
 ]
