@@ -14,13 +14,5 @@
         "description": "",
         "image": "images/cricket/IMG_20261214_225437.png",
         "dateAdded": "2026-12-14"
-    },
-    {
-        "name": "Sg",
-        "category": "cricket",
-        "categoryName": "Cricket",
-        "description": "",
-        "image": "images/cricket/sg.jpg",
-        "dateAdded": "2026-12-14"
     }
 ]
