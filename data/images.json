@@ -1,1 +1,34 @@
-[]
+[
+    {
+        "name": "Nb Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/nb bat.jpg",
+        "dateAdded": "2026-12-15"
+    },
+    {
+        "name": "Sg Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/sg bat.jpg",
+        "dateAdded": "2026-12-15"
+    },
+    {
+        "name": "Nb Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/nb-bat.jpg",
+        "dateAdded": "2026-12-15"
+    },
+    {
+        "name": "Kookaboora Bat",
+        "category": "cricket",
+        "categoryName": "Cricket",
+        "description": "",
+        "image": "images/cricket/kookaboora bat.jpg",
+        "dateAdded": "2026-12-15"
+    }
+]
